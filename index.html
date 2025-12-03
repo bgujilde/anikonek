@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anikonek | Fresh From Farmers</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0; padding: 0; box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+    }
+
+    body {
+        background: #f5f7fa;
+        color: #222;
+        overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 20px 60px;
+        z-index: 1000;
+        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.6);
+        border-bottom: 1px solid rgba(255,255,255,0.3);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    nav .logo {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #2e7d32;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: #2e7d32;
+    }
+
+    /* HERO SECTION */
+    .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 180px 60px 100px;
+        min-height: 100vh;
+        gap: 40px;
+    }
+
+    .hero-text {
+        flex: 1;
+        animation: fadeUp 1.2s ease;
+    }
+
+    .hero-text h1 {
+        font-size: 3.4rem;
+        line-height: 1.2;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: #1b5e20;
+    }
+
+    .hero-text p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        color: #444;
+        max-width: 540px;
+    }
+
+    .btn-primary {
+        padding: 14px 34px;
+        background: #2e7d32;
+        color: #fff;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+        background: #27652b;
+    }
+
+    /* UPDATED HERO IMAGE */
+    .hero-image-wrapper {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 650px; /* Bigger image */
+        filter: drop-shadow(0 22px 35px rgba(0,0,0,0.25));
+        border-radius: 28px;
+        transform: scale(1.05);
+        transition: transform 0.4s ease;
+    }
+
+    .hero-image:hover {
+        transform: scale(1.10);
+    }
+
+    /* FEATURES */
+    .features {
+        padding: 120px 60px;
+        text-align: center;
+    }
+
+    .features h2 {
+        font-size: 2.6rem;
+        font-weight: 800;
+        margin-bottom: 50px;
+        color: #1b5e20;
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 30px;
+    }
+
+    .feature-card {
+        padding: 40px;
+        border-radius: 22px;
+        background: rgba(255,255,255,0.7);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 26px rgba(0,0,0,0.12);
+    }
+
+    /* CTA SECTION */
+    .cta {
+        padding: 120px 40px;
+        text-align: center;
+        background: linear-gradient(135deg, #2e7d32, #66bb6a);
+        color: #fff;
+    }
+
+    .cta h2 {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+    }
+
+    .cta p {
+        margin-bottom: 35px;
+        font-size: 1.2rem;
+    }
+
+    /* FOOTER */
+    footer {
+        padding: 50px;
+        text-align: center;
+        background: #fff;
+        margin-top: 40px;
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+        nav { padding: 20px; }
+        nav ul { display: none; }
+
+        .hero {
+            flex-direction: column;
+            text-align: center;
+            padding: 140px 20px 80px;
+        }
+
+        .hero-text h1 { font-size: 2.4rem; }
+        .hero-image { max-width: 380px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">Anikonek</div>
+    <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#cta">Subscribe</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Fresh Produce, Direct<br>From Local Farmers</h1>
+        <p>Connecting farmers and consumers through a modern subscription platform 
+        that reduces waste and ensures fair income for growers.</p>
+        <a href="#cta" class="btn-primary">Get Started</a>
+    </div>
+
+    <div class="hero-image-wrapper">
+        <img src="farmer.png" class="hero-image" alt="Fresh Vegetables">
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+    <h2>Why Choose Anikonek?</h2>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Fair Farmer Prices</h3>
+            <p>We remove middlemen so farmers get the income they deserve.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Subscription Boxes</h3>
+            <p>Weekly or monthly produce boxes delivered directly to consumers.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Zero Waste</h3>
+            <p>Guaranteed buyers before harvest — no crop loss.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Local & Fresh</h3>
+            <p>Enjoy fresher, safer produce sourced within your community.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+    <h2>Ready to Support Farmers?</h2>
+    <p>Join Anikonek and get fresh produce delivered — while helping farmers earn more.</p>
+    <a href="#" class="btn-primary" style="background:#fff; color:#2e7d32;">Subscribe Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <p>Contact us at: <strong>anikonek@gmail.com</strong></p>
+    <p>© 2025 Anikonek. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
